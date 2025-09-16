@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Авторизация и регистрация</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      padding: 20px;
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+    h2 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      color: #333;
+      font-weight: normal;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #ff6d29;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #de1300;
+    }
+  </style>
+</head>
+<body>
+
+  <form action="/login" method="post" aria-label="Форма авторизации">
+    <h2>Авторизация</h2>
+    <label for="login-username">Логин или email</label>
+    <input type="text" id="login-username" name="username" required autocomplete="username" />
+
+    <label for="login-password">Пароль</label>
+    <input type="password" id="login-password" name="password" required autocomplete="current-password" />
+
+    <button type="submit">Войти</button>
+  </form>
+
+  <form action="/register" method="post" aria-label="Форма регистрации">
+    <h2>Регистрация</h2>
+    <label for="reg-username">Логин</label>
+    <input type="text" id="reg-username" name="username" required autocomplete="username" />
+
+    <label for="reg-email">Email</label>
+    <input type="email" id="reg-email" name="email" required autocomplete="email" />
+
+    <label for="reg-password">Пароль</label>
+    <input type="password" id="reg-password" name="password" required autocomplete="new-password" />
+
+    <label for="reg-password-confirm">Подтвердите пароль</label>
+    <input type="password" id="reg-password-confirm" name="password_confirm" required autocomplete="new-password" />
+
+    <button type="submit">Зарегистрироваться</button>
+  </form>
+  <script>
+    // Для демонстрации — простой "хранилище" пользователей в памяти
+    const users = [];
+  
+    // Функция проверки email
+    function validateEmail(email) {
+      // Простая проверка формата email
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+  
+    // Авторизация
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const messageEl = document.getElementById('login-message');
+      messageEl.textContent = '';
+      messageEl.className = 'message';
+  
+      const username = this.username.value.trim();
+      const password = this.password.value;
+  
+      if (!username || !password) {
+        messageEl.textContent = 'Пожалуйста, заполните все поля.';
+        messageEl.classList.add('error');
+        return;
+      }
+  
+      // Ищем пользователя по логину или email
+      const user = users.find(u => (u.username === username || u.email === username));
+      if (!user) {
+        messageEl.textContent = 'Пользователь не найден.';
+        messageEl.classList.add('error');
+        return;
+      }
+  
+      if (user.password !== password) {
+        messageEl.textContent = 'Неверный пароль.';
+        messageEl.classList.add('error');
+        return;
+      }
+  
+      messageEl.textContent = `Добро пожаловать, ${user.username}!`;
+      messageEl.classList.add('success');
+      this.reset();
+    });
+  
+    // Регистрация
+    document.getElementById('register-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const messageEl = document.getElementById('register-message');
+      messageEl.textContent = '';
+      messageEl.className = 'message';
+  
+      const username = this.username.value.trim();
+      const email = this.email.value.trim();
+      const password = this.password.value;
+      const passwordConfirm = this.password_confirm.value;
+  
+      if (!username || !email || !password || !passwordConfirm) {
+        messageEl.textContent = 'Пожалуйста, заполните все поля.';
+        messageEl.classList.add('error');
+        return;
+      }
+  
+      if (!validateEmail(email)) {
+        messageEl.textContent = 'Введите корректный email.';
+        messageEl.classList.add('error');
+        return;
+      }
+  
+      if (password !== passwordConfirm) {
+        messageEl.textContent = 'Пароли не совпадают.';
+        messageEl.classList.add('error');
+        return;
+      }
+  
+      // Проверяем, не занят ли логин или email
+      if (users.some(u => u.username === username)) {
+        messageEl.textContent = 'Логин уже занят.';
+        messageEl.classList.add('error');
+        return;
+      }
+      if (users.some(u => u.email === email)) {
+        messageEl.textContent = 'Email уже зарегистрирован.';
+        messageEl.classList.add('error');
+        return;
+      }
+  
+      // Добавляем пользователя в "базу"
+      users.push({ username, email, password });
+      messageEl.textContent = 'Регистрация прошла успешно! Теперь вы можете войти.';
+      messageEl.classList.add('success');
+      this.reset();
+    });
+  </script>
+  
+
+</body>
+</html>

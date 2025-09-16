@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Детский сад №8 - Главная</title>
+  <link rel="stylesheet" href="styles.css" id="theme-link" />
+  </head>
+<body>
+  <!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>МБДОУ «Детский сад №8» г. Находка — Главная</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Пример базового стиля для наглядности */
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      background: #f8f9fa;
+      color: #333;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 1rem;
+    }
+    header, footer {
+    background-color: #ffcc80;
+      color: white;
+      padding: 1rem 0;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover,
+    nav a:focus {
+      text-decoration: underline;
+    }
+    main h2 {
+      color: #bf360c;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    .welcome, .about, .advantages, .news, .contacts {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+    }
+    .advantages-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .advantage-item {
+      flex: 1 1 250px;
+      background: #ffee99;
+      padding: 1rem;
+      border-radius: 6px;
+      box-shadow: inset 0 0 8px #ffb27f;
+    }
+    .advantage-item h3 {
+      margin-top: 0;
+      color: #333;
+    }
+    .news-item {
+      margin-bottom: 1.5rem;
+    }
+    .news-item h3 {
+      margin-bottom: 0.3rem;
+    }
+    .news-item p {
+      margin-top: 0;
+    }
+    a {
+      text-decoration: none;
+    }
+    .btn-contrast {
+      background-color: #ffd700;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-top: 0.5rem;
+    }
+    footer p {
+      color: #333;
+      margin: 0.3rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .advantages-list {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>МБДОУ «Детский сад №8» г. Находка</h1>
+      <nav aria-label="Главное меню">
+        <ul>
+          <li><a href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="news.html">Новости</a></li>
+          <li><a href="programs.html">Образовательные программы</a></li>
+          <li><a href="documents.html">Документы</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="feedback.html">Обратная связь</a></li>
+          <li><a href="forms.html">Авторизация/Регистрация</a></li>
+        </ul>
+      </nav>
+      <button class="btn-contrast" id="toggle-contrast" aria-pressed="false" aria-label="Включить версию для слабовидящих">
+        Версия для слабовидящих
+      </button>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <section class="welcome" aria-label="Приветствие">
+      <h2>Добро пожаловать в МБДОУ «Детский сад №8»!</h2>
+      <p>Наш детский сад – это уютное и тёплое место, где каждый ребёнок чувствует себя как дома. Мы создаём комфортные условия для развития, обучения и творчества малышей с раннего возраста.</p>
+      <p>Опытный педагогический коллектив, современное образовательное пространство и забота о здоровье детей – наши главные приоритеты.</p>
+      <img src="IMG_20250630_112125.jpg" alt="Здание детского сада №8" style="max-width:100%;width: 1000px;height: 500px; border-radius:8px;margin-top:1rem;" />
+    </section>
+
+    <section class="about" aria-label="О детском саде">
+      <h2>О нашем детском саде</h2>
+      <p>МБДОУ «Детский сад №8» работает с 1985 года и за это время зарекомендовал себя как надёжное учреждение дошкольного образования. Мы реализуем федеральный государственный образовательный стандарт, обеспечиваем всестороннее развитие детей, учитывая индивидуальные особенности каждого.</p>
+      <ul>
+        <li>Группы полного дня и кратковременного пребывания</li>
+        <li>Профессиональные воспитатели и педагоги</li>
+        <li>Современное оборудование и игровые площадки</li>
+        <li>Питание по сбалансированному меню</li>
+        <li>Регулярные занятия спортом, музыкой, изобразительным искусством</li>
+      </ul>
+    </section>
+
+    <section class="advantages" aria-label="Преимущества детского сада">
+      <h2>Наши преимущества</h2>
+      <div class="advantages-list">
+        <article class="advantage-item">
+          <h3>Индивидуальный подход</h3>
+          <p>Мы учитываем индивидуальные потребности и особенности каждого ребёнка, создавая комфортную среду для развития.</p>
+        </article>
+        <article class="advantage-item">
+          <h3>Современные методики</h3>
+          <p>Используем инновационные педагогические технологии и программы, соответствующие современным стандартам.</p>
+        </article>
+        <article class="advantage-item">
+          <h3>Безопасность и здоровье</h3>
+          <p>Обеспечиваем круглосуточный контроль безопасности и заботимся о здоровье детей, включая организацию правильного питания.</p>
+        </article>
+        <article class="advantage-item">
+          <h3>Разнообразные кружки и секции</h3>
+          <p>Предлагаем занятия по музыке, спорту, рисованию и другим направлениям для всестороннего развития.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="news" aria-label="Последние новости">
+      <h2>Последние новости</h2>
+
+      <article class="news-item">
+        <h3>Праздник «День знаний» – 1 сентября 2023 года</h3>
+        <p>Торжественное открытие нового учебного года с песнями, танцами и играми для детей, педагогов и родителей.</p>
+      </article>
+
+      <article class="news-item">
+        <h3>Экологическая акция «Чистый берег» – октябрь 2023</h3>
+        <p>Воспитанники и сотрудники приняли участие в уборке территории вокруг детского сада и набережной.</p>
+      </article>
+
+      <article class="news-item">
+        <h3>Новогодний утренник – декабрь 2023</h3>
+        <p>Весёлый праздник с постановками, песнями и поздравлениями от Деда Мороза и Снегурочки.</p>
+      </article>
+
+      <p><a href="news.html" aria-label="Все новости детского сада">Все новости &raquo;</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 МБДОУ «Детский сад №8» г. Находка. Все права защищены.</p>
+      <p>Сайт разработан для демонстрации.</p>
+    </div>
+  </footer>
+
+  <!-- <script>
+    // Пример простой реализации переключения контрастной версии для слабовидящих
+    const btnContrast = document.getElementById('toggle-contrast');
+    btnContrast.addEventListener('click', () => {
+      const body = document.body;
+      const pressed = btnContrast.getAttribute('aria-pressed') === 'true';
+      if (!pressed) {
+        body.style.backgroundColor = '#000';
+        body.style.color = '#fff';
+        btnContrast.setAttribute('aria-pressed', 'true');
+        btnContrast.textContent = 'Обычная версия';
+      } else {
+        body.style.backgroundColor = '';
+        body.style.color = '';
+        btnContrast.setAttribute('aria-pressed', 'false');
+        btnContrast.textContent = 'Версия для слабовидящих';
+      }
+    });
+  </script> -->
+  <script src="script.js"></script>
+</body>
+</html>

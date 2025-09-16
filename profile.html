@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Профиль пользователя - Детский сад №8</title>
+  <link rel="stylesheet" href="styles.css" id="theme-link" />
+  <style>
+    /* Дополнительные стили для форм и списков */
+    section.profile-section {
+      margin-top: 30px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #f9f9f9;
+    }
+    section.profile-section h3 {
+      margin-top: 0;
+    }
+    form label {
+      display: block;
+      margin-top: 10px;
+    }
+    form input, form select, form textarea {
+      width: 100%;
+      max-width: 400px;
+      padding: 6px;
+      margin-top: 4px;
+      box-sizing: border-box;
+    }
+    form button {
+      margin-top: 12px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    .list-item {
+      margin-bottom: 8px;
+      padding: 8px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    .list-item strong {
+      display: inline-block;
+      width: 120px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <h1>Детский сад №8 города Находка</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="news.html">Новости</a></li>
+        <li><a href="programs.html">Образовательные программы</a></li>
+        <li><a href="documents.html">Документы</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+        <li><a href="feedback.html">Обратная связь</a></li>
+      </ul>
+    </nav>
+    <!-- <button id="toggle-contrast" aria-pressed="false" aria-label="Включить версию для слабовидящих">
+      Версия для слабовидящих
+    </button> -->
+  </div>
+</header>
+
+<main class="container">
+  <section id="profile">
+    <h2>Профиль пользователя</h2>
+    <div id="user-info">
+
+    </div>
+    <button id="logout-btn" style="margin-top: 20px;">Выйти</button>
+
+    <section class="profile-section" aria-labelledby="child-registration-title">
+      <h3 id="child-registration-title">Записать ребёнка</h3>
+      <form id="child-registration-form">
+        <label for="child-name">Имя ребёнка:</label>
+        <input type="text" id="child-name" name="childName" required />
+
+        <label for="child-birthdate">Дата рождения:</label>
+        <input type="date" id="child-birthdate" name="childBirthdate" required max="<?= new Date().toISOString().split('T')[0] ?>" />
+
+        <label for="child-class">Класс / Группа:</label>
+        <input type="text" id="child-class" name="childClass" placeholder="Например, группа №3" required />
+
+        <button type="submit">Записать</button>
+      </form>
+      <div id="child-registration-message" role="alert" style="color: red; margin-top: 10px;"></div>
+
+      <h4>Ваши записанные дети:</h4>
+      <div id="children-list"></div>
+    </section>
+
+    <!-- Подать заявку на мероприятие -->
+    <section class="profile-section" aria-labelledby="event-application-title">
+      <h3 id="event-application-title">Подать заявку на мероприятие</h3>
+      <form id="event-application-form">
+        <label for="event-name">Название мероприятия:</label>
+        <input type="text" id="event-name" name="eventName" required />
+
+        <label for="event-date">Дата мероприятия:</label>
+        <input type="date" id="event-date" name="eventDate" required min="<?= new Date().toISOString().split('T')[0] ?>" />
+
+        <label for="event-comment">Комментарий (необязательно):</label>
+        <textarea id="event-comment" name="eventComment" rows="3"></textarea>
+
+        <button type="submit">Подать заявку</button>
+      </form>
+      <div id="event-application-message" role="alert" style="color: red; margin-top: 10px;"></div>
+
+      <h4>Ваши заявки на мероприятия:</h4>
+      <div id="events-list"></div>
+    </section>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Детский сад №8 города Находка. Все права защищены.</p>
+    <p>Сайт разработан для защиты по учебно-производственной практики.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const userInfoDiv = document.getElementById("user-info");
+    const logoutBtn = document.getElementById("logout-btn");
+    const profileLink = document.getElementById("profile-link");
+
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+
+    if (!user) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    profileLink.style.display = "inline";
+
+    userInfoDiv.innerHTML = `
+      <p><strong>Имя пользователя:</strong> ${escapeHtml(user.username)}</p>
+      <p><strong>Email:</strong> ${escapeHtml(user.email)}</p>
+    `;
+
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("currentUser");
+      window.location.href = "index.html";
+    });
+
+    const childForm = document.getElementById("child-registration-form");
+    const childMessage = document.getElementById("child-registration-message");
+    const childrenList = document.getElementById("children-list");
+
+    function loadChildren() {
+      const children = JSON.parse(localStorage.getItem(`children_${user.email}`) || "[]");
+      if (children.length === 0) {
+        childrenList.innerHTML = "<p>Ребёнок не записан.</p>";
+        return;
+      }
+      childrenList.innerHTML = children.map((child, i) => `
+        <div class="list-item" tabindex="0">
+          <strong>Имя:</strong> ${escapeHtml(child.name)}<br />
+          <strong>Дата рождения:</strong> ${escapeHtml(child.birthdate)}<br />
+          <strong>Класс / Группа:</strong> ${escapeHtml(child.group)}
+        </div>
+      `).join("");
+    }
+
+    childForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      childMessage.style.color = "red";
+      childMessage.textContent = "";
+
+      const name = childForm.childName.value.trim();
+      const birthdate = childForm.childBirthdate.value;
+      const group = childForm.childClass.value.trim();
+
+      if (!name || !birthdate || !group) {
+        childMessage.textContent = "Пожалуйста, заполните все обязательные поля.";
+        return;
+      }
+
+      const children = JSON.parse(localStorage.getItem(`children_${user.email}`) || "[]");
+      children.push({ name, birthdate, group });
+      localStorage.setItem(`children_${user.email}`, JSON.stringify(children));
+
+      childMessage.style.color = "green";
+      childMessage.textContent = "Ребёнок успешно записан.";
+      childForm.reset();
+      loadChildren();
+    });
+
+    loadChildren();
+
+    const eventForm = document.getElementById("event-application-form");
+    const eventMessage = document.getElementById("event-application-message");
+    const eventsList = document.getElementById("events-list");
+
+    function loadEvents() {
+      const events = JSON.parse(localStorage.getItem(`events_${user.email}`) || "[]");
+      if (events.length === 0) {
+        eventsList.innerHTML = "<p>Заявок на мероприятия нет.</p>";
+        return;
+      }
+      eventsList.innerHTML = events.map((ev, i) => `
+        <div class="list-item" tabindex="0">
+          <strong>Мероприятие:</strong> ${escapeHtml(ev.name)}<br />
+          <strong>Дата:</strong> ${escapeHtml(ev.date)}<br />
+          <strong>Комментарий:</strong> ${escapeHtml(ev.comment || "-")}
+        </div>
+      `).join("");
+    }
+
+    eventForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      eventMessage.style.color = "red";
+      eventMessage.textContent = "";
+
+      const name = eventForm.eventName.value.trim();
+      const date = eventForm.eventDate.value;
+      const comment = eventForm.eventComment.value.trim();
+
+      if (!name || !date) {
+        eventMessage.textContent = "Пожалуйста, заполните все обязательные поля.";
+        return;
+      }
+
+      const events = JSON.parse(localStorage.getItem(`events_${user.email}`) || "[]");
+      events.push({ name, date, comment });
+      localStorage.setItem(`events_${user.email}`, JSON.stringify(events));
+
+      eventMessage.style.color = "green";
+      eventMessage.textContent = "Заявка успешно отправлена.";
+      eventForm.reset();
+      loadEvents();
+    });
+
+    loadEvents();
+
+    updateProfileLink();
+  });
+
+  function updateProfileLink() {
+    const profileLink = document.getElementById("profile-link");
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+    if (user && profileLink) {
+      profileLink.style.display = "inline";
+    } else if (profileLink) {
+      profileLink.style.display = "none";
+    }
+  }
+
+  function escapeHtml(text) {
+    if (!text) return "";
+    return text.replace(/[&<>"']/g, function(m) {
+      return ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[m];
+    });
+  }
+</script>
+</body>
+</html>
